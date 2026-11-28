@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Leads | AgencyFlow CRM{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">GROWTH PIPELINE</span><h1>Leads</h1><p>Track people who may become your next clients.</p></div></div>
+<div class="two-column">
+<section class="panel"><div class="panel-heading"><div><h3>Add a lead</h3><p>Capture a new business opportunity.</p></div></div>
+<form method="POST" class="form-grid">
+<label>Lead name<input class="form-control" name="name" required placeholder="Person or business"></label>
+<label>Email<input class="form-control" type="email" name="email" placeholder="name@example.com"></label>
+<label>Source<select class="form-select" name="source"><option>Website</option><option>Social media</option><option>Referral</option><option>Advertisement</option><option>Other</option></select></label>
+<label>Follow-up date<input class="form-control" type="date" name="follow_up"></label>
+<label>Status<select class="form-select" name="status"><option>New</option><option>Contacted</option><option>Interested</option><option>Converted</option><option>Rejected</option></select></label>
+<button class="btn btn-primary form-submit">Save lead</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h3>Lead pipeline</h3><p>{{ leads|length }} opportunities tracked</p></div></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>LEAD</th><th>SOURCE / FOLLOW-UP</th><th>STATUS</th><th></th></tr></thead><tbody>
+{% for lead in leads %}<tr><td><strong>{{ lead.name }}</strong><small class="d-block muted">{{ lead.email }}</small></td><td>{{ lead.source }}<small class="d-block muted">{{ lead.follow_up.strftime('%d %b %Y') if lead.follow_up else 'No date' }}</small></td><td><form method="POST" action="{{ url_for('update_lead', lead_id=lead.id) }}"><select class="form-select form-select-sm" name="status" onchange="this.form.submit()">{% for s in ['New','Contacted','Interested','Converted','Rejected'] %}<option {% if lead.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></td><td><form method="POST" action="{{ url_for('delete_lead', lead_id=lead.id) }}"><button class="btn btn-sm btn-outline-danger">×</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="text-center muted py-4">No leads added yet.</td></tr>{% endfor %}
+</tbody></table></div></section></div>
+{% endblock %}

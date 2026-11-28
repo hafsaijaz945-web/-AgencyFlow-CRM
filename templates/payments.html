@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Payments | AgencyFlow CRM{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">FINANCE</span><h1>Payments</h1><p>Record client payments and review your revenue.</p></div><div class="revenue-pill"><small>TOTAL RECORDED</small><strong>Rs {{ '{:,.2f}'.format(total|float) }}</strong></div></div>
+<div class="two-column">
+<section class="panel"><div class="panel-heading"><div><h3>Record payment</h3><p>Add a received payment.</p></div></div>
+<form method="POST" class="form-grid">
+<label>Client<select class="form-select" name="client_id"><option value="">Select client (optional)</option>{% for client in clients %}<option value="{{ client.id }}">{{ client.name }}</option>{% endfor %}</select></label>
+<label>Amount (Rs)<input class="form-control" type="number" name="amount" min="0.01" step="0.01" required placeholder="5000"></label>
+<label>Payment date<input class="form-control" type="date" name="payment_date" value="{{ now }}"></label>
+<label>Note<input class="form-control" name="note" placeholder="e.g. Website advance"></label>
+<button class="btn btn-primary form-submit">Save payment</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h3>Payment history</h3><p>{{ payments|length }} payment records</p></div></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>CLIENT / NOTE</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody>
+{% for payment in payments %}<tr><td><strong>{{ payment.client.name if payment.client else 'Unassigned' }}</strong><small class="d-block muted">{{ payment.note }}</small></td><td>{{ payment.payment_date.strftime('%d %b %Y') }}</td><td class="fw-semibold">Rs {{ '{:,.2f}'.format(payment.amount|float) }}</td><td><form method="POST" action="{{ url_for('delete_payment', payment_id=payment.id) }}" onsubmit="return confirm('Delete this payment?')"><button class="btn btn-sm btn-outline-danger">×</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="text-center muted py-4">No payments recorded yet.</td></tr>{% endfor %}
+</tbody></table></div></section></div>
+{% endblock %}
