@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Clients | AgencyFlow CRM{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">RELATIONSHIPS</span><h1>Clients</h1><p>Keep your customer details organized in one place.</p></div></div>
+<div class="two-column">
+<section class="panel"><div class="panel-heading"><div><h3>Add a client</h3><p>Create a new customer record.</p></div></div>
+<form method="POST" class="form-grid">
+<label>Full name<input class="form-control" name="name" required placeholder="e.g. Ayesha Khan"></label>
+<label>Company<input class="form-control" name="company" placeholder="Company name"></label>
+<label>Email<input class="form-control" type="email" name="email" placeholder="name@example.com"></label>
+<label>Phone<input class="form-control" name="phone" placeholder="+92 300 1234567"></label>
+<button class="btn btn-primary form-submit">Save client</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h3>Client directory</h3><p>{{ clients|length }} client records</p></div></div>
+<form class="search-form" method="GET"><input class="form-control" name="q" value="{{ request.args.get('q','') }}" placeholder="Search name or company"><button class="btn btn-light">Search</button></form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>CLIENT</th><th>CONTACT</th><th></th></tr></thead><tbody>
+{% for client in clients %}<tr><td><strong>{{ client.name }}</strong><small class="d-block muted">{{ client.company or 'Independent client' }}</small></td><td>{{ client.email or client.phone or '—' }}</td><td><form method="POST" action="{{ url_for('delete_client', client_id=client.id) }}" onsubmit="return confirm('Delete this client?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="3" class="text-center muted py-4">No clients found.</td></tr>{% endfor %}
+</tbody></table></div></section></div>
+{% endblock %}

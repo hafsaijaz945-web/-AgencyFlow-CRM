@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AgencyFlow CRM{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Good work starts with clarity.</h1><p>Here is what is happening across your agency today.</p></div><a class="btn btn-primary" href="{{ url_for('clients') }}">＋ Add a client</a></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Total clients</span><span class="stat-icon purple">♙</span></div><div class="stat-value">{{ clients }}</div><div class="stat-note">Registered customers</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Total leads</span><span class="stat-icon blue">◎</span></div><div class="stat-value">{{ leads }}</div><div class="stat-note">Potential opportunities</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Active projects</span><span class="stat-icon orange">▤</span></div><div class="stat-value">{{ active_projects }}</div><div class="stat-note">{{ completed_projects }} completed so far</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Payments received</span><span class="stat-icon green">＄</span></div><div class="stat-value">Rs {{ "{:,.0f}".format(revenue|float) }}</div><div class="stat-note">Recorded revenue</div></div>
+</div>
+<div class="panel">
+  <div class="panel-heading"><div><h3>Recent projects</h3><p>Keep an eye on your latest client work.</p></div><a class="text-link" href="{{ url_for('projects') }}">View all projects →</a></div>
+  {% if recent_projects %}
+  <div class="table-responsive"><table class="table align-middle"><thead><tr><th>PROJECT</th><th>CLIENT</th><th>DEADLINE</th><th>STATUS</th></tr></thead><tbody>
+  {% for project in recent_projects %}<tr><td class="fw-semibold">{{ project.title }}</td><td>{{ project.client.name if project.client else '—' }}</td><td>{{ project.deadline.strftime('%d %b %Y') if project.deadline else 'Not set' }}</td><td><span class="badge-status">{{ project.status }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-icon">▤</div><h5>No projects yet</h5><p>Add your first project to start tracking agency work.</p><a href="{{ url_for('projects') }}" class="btn btn-outline-primary">Create a project</a></div>{% endif %}
+</div>
+<div class="tip-banner"><div class="tip-symbol">✦</div><div><strong>Build stronger client relationships</strong><p>Add leads, track project progress, and record payments from one simple workspace.</p></div></div>
+{% endblock %}

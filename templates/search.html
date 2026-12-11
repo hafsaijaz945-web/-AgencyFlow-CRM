@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Global Search</h2>
+    <p>Search across your CRM records.</p>
+
+    <form method="GET" action="{{ url_for('search') }}">
+        <div class="mb-3">
+            <input type="text" name="q" class="form-control" placeholder="Search clients, leads, projects..."
+                value="{{ term }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </form>
+
+    {% if term %}
+    <h4 class="mt-4">
+        Search Results: {{ total_results }}
+    </h4>
+
+    <h5 class="mt-3">Clients</h5>
+    {% for client in clients %}
+    <p>{{ client.name }} - {{ client.company }}</p>
+    {% else %}
+    <p>No clients found.</p>
+    {% endfor %}
+
+    <h5 class="mt-3">Leads</h5>
+    {% for lead in leads %}
+    <p>{{ lead.name }} - {{ lead.email }}</p>
+    {% else %}
+    <p>No leads found.</p>
+    {% endfor %}
+
+    <h5 class="mt-3">Projects</h5>
+    {% for project in projects %}
+    <p>{{ project.title }} - {{ project.status }}</p>
+    {% else %}
+    <p>No projects found.</p>
+    {% endfor %}
+
+    <h5 class="mt-3">Payments</h5>
+    {% for payment in payments %}
+    <p>{{ payment.amount }} - {{ payment.note }}</p>
+    {% else %}
+    <p>No payments found.</p>
+    {% endfor %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

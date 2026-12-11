@@ -1,0 +1,22 @@
+AGENCYFLOW CRM LOGIN UPDATE
+
+IMPORTANT:
+1. Make a backup copy of your current CRM folder before replacing anything.
+2. This update adds a single owner login to protect the existing shared CRM workspace.
+3. Existing Client, Lead, Project and Payment tables are not deleted or renamed.
+4. The first person to register becomes the workspace owner. Registration is then closed.
+5. Passwords are stored as secure password hashes, not plain text.
+
+LOCAL INSTALL:
+- Replace your existing app.py with this app.py.
+- Replace templates/base.html with this base.html.
+- Add templates/login.html and templates/register.html.
+- Add static/css/auth.css.
+- Keep all your other existing templates and static/css/style.css unchanged.
+- Run the app and open /register once to create the owner account.
+- Then log in. Existing CRM records should remain.
+
+LIVE DEPLOYMENT:
+Upload the same files to your existing PythonAnywhere project, keeping the same database configuration.
+After upload, reload the web app from the PythonAnywhere Web tab.
+Do not delete or reset your database.
